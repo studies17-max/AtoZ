@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ABC Alphabet for Kids</title>
+<meta name="claude:search" content="A colourful alphabet learning page for young children. Shows one big letter with a picture, such as A for Apple, and speaks the letter and word aloud. Kids tap next, previous, a letter grid or auto play. It also shows the Nepali word and says it in a soft voice. A second mode teaches the Nepali letters ka to gya with a picture word for each, like क for कमल. Similar to ABC flashcards and alphabet songs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f6f8;--card:#fff;--text:#222;--red:#ff2a1a;--green:#2e9d2e;--btn:#ffb400;--shadow:rgba(0,0,0,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202a;--card:#1f2f3b;--text:#f2f2f2;--shadow:rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14202a;--card:#1f2f3b;--text:#f2f2f2;--shadow:rgba(0,0,0,.5);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Fredoka','Trebuchet MS',Arial,sans-serif;text-align:center;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:1.2rem;margin:4px 0 8px;opacity:.8}
+.card{background:var(--card);border-radius:28px;box-shadow:0 8px 24px var(--shadow);padding:12px 12px 20px;cursor:pointer;user-select:none}
+.letter{font-size:clamp(110px,28vw,170px);line-height:1;font-weight:700;color:var(--red);-webkit-text-stroke:6px var(--red);paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.12)}
+.pic{font-size:clamp(130px,38vw,210px);line-height:1.1;display:inline-block}
+.pic.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.5) rotate(-12deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.cap{font-size:2rem;font-weight:700;margin-top:4px}
+.cap b{color:var(--red)}
+.ne{font-size:1.9rem;font-weight:500;color:var(--green);margin-top:2px;min-height:2.4rem}
+#nbtn.on{background:var(--green);color:#fff}
+.ctrl{display:flex;gap:12px;justify-content:center;margin:18px 0}
+button{font:inherit;font-weight:700;border:0;border-radius:50px;padding:12px 22px;font-size:1.4rem;background:var(--btn);color:#222;box-shadow:0 4px 0 rgba(0,0,0,.2);cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:none}
+#play{background:var(--green);color:#fff}
+#auto.on{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.grid button{padding:8px 0;font-size:1.1rem;background:var(--card);color:var(--text);box-shadow:0 2px 0 var(--shadow)}
+.grid button.act{background:var(--red);color:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1>🔤 Learn the ABC</h1>
+<div class="card" id="card" role="button" aria-label="Tap to hear">
+  <div class="letter" id="letter">A</div>
+  <div><span class="pic" id="pic">🍎</span></div>
+  <div class="cap" id="cap"><b>A</b> for Apple</div>
+  <div class="ne" id="ne">स्याउ</div>
+</div>
+<div class="ctrl">
+  <button id="prev" aria-label="Previous">◀</button>
+  <button id="play" aria-label="Play sound">🔊</button>
+  <button id="next" aria-label="Next">▶</button>
+</div>
+<button id="auto">▶ Auto play</button> <button id="nbtn" class="on">🇳🇵 नेपाली: On</button> <button id="mbtn">क ख ग</button>
+<div class="grid" id="grid"></div>
+</main>
+<script>
+const D="A Apple 🍎,B Ball ⚽,C Cat 🐱,D Dog 🐶,E Elephant 🐘,F Fish 🐟,G Grapes 🍇,H Hat 🎩,I Ice-cream 🍦,J Juice 🧃,K Kite 🪁,L Lion 🦁,M Monkey 🐵,N Nest 🪺,O Orange 🍊,P Parrot 🦜,Q Queen 👸,R Rabbit 🐰,S Sun ☀️,T Tiger 🐯,U Umbrella ☂️,V Van 🚐,W Watch ⌚,X Xylophone 🎹,Y Yo-yo 🪀,Z Zebra 🦓".split(",").map(s=>{const[l,w,e]=s.split(" ");return{l,w,e}});
+const NE="स्याउ,बल,बिरालो,कुकुर,हात्ती,माछा,अङ्गुर,टोपी,आइसक्रिम,जुस,चङ्गा,सिंह,बाँदर,गुँड,सुन्तला,सुगा,रानी,खरायो,सूर्य,बाघ,छाता,भ्यान,घडी,जाइलोफोन,योयो,जेब्रा".split(",");
+const K="क कमल 🪷,ख खरायो 🐰,ग गमला 🪴,घ घर 🏠,ङ ङ्याउ 🐱,च चरा 🐦,छ छाता ☂️,ज जहाज ✈️,झ झण्डा 🚩,ञ ञ्याउरीमुसो 🐭,ट टमाटर 🍅,ठ ठेला 🛒,ड डमरु 🥁,ढ ढोका 🚪,ण बाण 🏹,त तरबुजा 🍉,थ थाल 🍽️,द दाँत 🦷,ध धान 🌾,न नरिवल 🥥,प पानी 💧,फ फूल 🌸,ब बाँदर 🐵,भ भालु 🐻,म माछा 🐟,य याक 🐂,र रुख 🌳,ल लसुन 🧄,व वन 🌲,श शङ्ख 🐚,ष षट्कोण 🔷,स सुन्तला 🍊,ह हात्ती 🐘,क्ष क्षत्रिय 🛡️,त्र त्रिशूल 🔱,ज्ञ ज्ञान 📚".split(",").map(s=>{const[l,w,e]=s.split(" ");return{l,w,e}});
+let i=0,auto=false,timer=null,nep=true,L=D;
+const $=id=>document.getElementById(id);
+function voice(l){const v=speechSynthesis.getVoices();return v.find(x=>x.lang.replace('_','-')===l)||v.find(x=>x.lang.toLowerCase().startsWith(l.slice(0,2)))}
+function say(parts,cb){
+  if(!('speechSynthesis' in window)){cb&&setTimeout(cb,1500);return}
+  speechSynthesis.cancel();
+  parts.forEach((p,k)=>{
+    const u=new SpeechSynthesisUtterance(p[0]);
+    const v=voice(p[1])||(p[1]==='ne-NP'?voice('hi-IN'):null);
+    u.lang=v?v.lang:p[1];if(v)u.voice=v;
+    u.rate=.7;u.pitch=1.05;u.volume=.85;
+    if(cb&&k===parts.length-1){u.onend=cb;u.onerror=cb}
+    speechSynthesis.speak(u);
+  });
+}
+function speakCur(cb){const d=L[i];if(L!==D){say([[d.l+'.','ne-NP'],[d.w,'ne-NP']],cb);return}const a=d.l==='A'?'Ay':d.l;const p=[[a+'. '+a+' for '+d.w,'en-US']];if(nep)p.push([NE[i],'ne-NP']);say(p,cb)}
+function show(n,sound=true){
+  i=(n+L.length)%L.length;const d=L[i];
+  $('letter').textContent=d.l;$('pic').textContent=d.e;
+  if(L===D){$('cap').innerHTML='<b>'+d.l+'</b> for '+d.w;$('ne').textContent=nep?NE[i]:''}else{$('cap').innerHTML='<b>'+d.l+'</b> – '+d.w;$('ne').textContent=''}
+  const p=$('pic');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');
+  [...$('grid').children].forEach((b,k)=>b.classList.toggle('act',k===i));
+  if(sound)speakCur(auto?()=>{timer=setTimeout(()=>auto&&show(i+1),900)}:null);
+}
+function buildGrid(){$('grid').innerHTML='';L.forEach((d,k)=>{const b=document.createElement('button');b.textContent=d.l;b.onclick=()=>{stop();show(k)};$('grid').appendChild(b)})}
+buildGrid();
+function stop(){auto=false;clearTimeout(timer);$('auto').classList.remove('on');$('auto').textContent='▶ Auto play'}
+$('next').onclick=()=>{stop();show(i+1)};
+$('prev').onclick=()=>{stop();show(i-1)};
+$('play').onclick=$('card').onclick=()=>{stop();speakCur()};
+$('auto').onclick=()=>{if(auto){stop();speechSynthesis.cancel()}else{auto=true;$('auto').classList.add('on');$('auto').textContent='⏸ Stop';show(i)}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();if(e.key===' '){e.preventDefault();$('play').click()}});
+$('nbtn').onclick=()=>{nep=!nep;$('nbtn').classList.toggle('on',nep);$('nbtn').textContent='🇳🇵 नेपाली: '+(nep?'On':'Off');$('ne').textContent=(nep&&L===D)?NE[i]:'';stop();speechSynthesis.cancel()};
+$('mbtn').onclick=()=>{stop();speechSynthesis.cancel();L=(L===D)?K:D;$('mbtn').textContent=L===D?'क ख ग':'A B C';$('nbtn').style.display=L===D?'':'none';buildGrid();show(0,false)};
+show(0,false);
+</script>
+</body>
+</html>
